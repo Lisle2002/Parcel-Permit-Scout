@@ -11,8 +11,8 @@ body:
     id: version
     attributes:
       label: Extension version
-      description: Shown at the top right of the extension (for example v1.4.4).
-      placeholder: v1.4.4
+      description: Shown at the top right of the extension (for example v2.0.2).
+      placeholder: v2.0.2
     validations:
       required: true
   - type: input

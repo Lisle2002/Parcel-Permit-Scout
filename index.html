@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parcel Permit Scout: building permit and inspection checker for Chrome</title>
-<meta name="description" content="Parcel Permit Scout is a free, read-only Chrome extension that checks the building permits and inspections of every lot in your spreadsheet on county and town permit portals, and tells you which lots have nothing on record.">
+<meta name="description" content="Parcel Permit Scout is a free, read-only Chrome extension that checks the building permits and inspections of every lot in your spreadsheet on county and town permit portals, tells you which lots have nothing on record, and helps you reach their owners.">
 <link rel="canonical" href="https://lisle2002.github.io/Parcel-Permit-Scout/">
 <link rel="icon" href="assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Parcel Permit Scout">
-<meta property="og:description" content="Check building permits and inspections for every lot in your spreadsheet. Free, read-only Chrome extension.">
+<meta property="og:description" content="Check building permits and inspections for every lot in your spreadsheet, then reach the owners of the lots with nothing on record. Free, read-only Chrome extension.">
 <meta property="og:url" content="https://lisle2002.github.io/Parcel-Permit-Scout/">
 <meta property="og:image" content="https://lisle2002.github.io/Parcel-Permit-Scout/assets/3-lots.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Parcel Permit Scout","applicationCategory":"BusinessApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only Chrome extension that checks the building permits and inspections of the lots in your spreadsheet on county and town permit portals.","softwareVersion":"2.0.2","url":"https://lisle2002.github.io/Parcel-Permit-Scout/","downloadUrl":"https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Parcel Permit Scout","applicationCategory":"BusinessApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only Chrome extension that checks the building permits and inspections of the lots in your spreadsheet on county and town permit portals, makes a call list of the lots with nothing on record, and helps you find their owners' contacts from a service you choose.","softwareVersion":"2.0.2","url":"https://lisle2002.github.io/Parcel-Permit-Scout/","downloadUrl":"https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi"}
 </script>
 <style>
   :root { --bg: #f5f8f8; --card: #ffffff; --fg: #15262a; --muted: #55676b; --line: #dbe4e5; --brand: #0e4f56; --brand-fg: #eaf6f6; --gold: #f4b740; }
@@ -63,7 +63,7 @@
     <img src="assets/icon.svg" alt="Parcel Permit Scout icon: a surveyed lot under a magnifying glass" width="112" height="112">
     <div>
       <h1>Parcel Permit Scout</h1>
-      <p class="lead">A free Chrome extension that checks the building permits and inspections of every lot in your spreadsheet on the permit website of its county or town, and tells you which lots have nothing on record.</p>
+      <p class="lead">A free Chrome extension that checks the building permits and inspections of every lot in your spreadsheet on the permit website of its county or town, tells you which lots have nothing on record, and helps you reach their owners.</p>
       <div class="cta">
         <a class="btn main" href="https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi">Add to Chrome, free</a>
         <a class="btn ghost" href="https://github.com/Lisle2002/Parcel-Permit-Scout/issues/new/choose">Report a problem or request your county or town</a>
@@ -77,29 +77,47 @@
     <h2>What it does</h2>
     <div class="grid3">
       <div class="card"><h3>Your spreadsheet in</h3><p>An Excel or CSV file with one row per lot and its parcel number. The extension shows exactly what the file needs, with an example to start from.</p></div>
-      <div class="card"><h3>Every lot checked</h3><p>Each lot is searched on the permit portal by parcel number and street address. It reads the permits, their pages and the public inspection list. Pause, resume or stop at any time. On websites a tool must not search (OpenGov towns), you open each lot's page and it reads that page.</p></div>
-      <div class="card"><h3>A plain answer out</h3><p>No permit or inspection found, something found, or needs a person to look. Download a call list and a detailed research workbook.</p></div>
+      <div class="card"><h3>Every lot checked</h3><p>Each lot is searched on the permit portal by parcel number and street address. It reads the permits, their pages and the public inspection list. Pause, resume or stop at any time. On websites a tool must not search (the Town of Vail and the City of Thornton), you open each lot's page and it reads that page.</p></div>
+      <div class="card"><h3>A plain answer out</h3><p>No permit or inspection found (the call list), something found, or needs a person to look. Download the call list and a detailed research workbook.</p></div>
+      <div class="card"><h3>Then reach the owners</h3><p>For the lots on the call list, the owners' phones and emails from a contact service you choose, business owners from the state's register, and in Eagle County missing addresses and owner names from the county's public data. <a href="#owner-contacts">More below</a>.</p></div>
     </div>
   </section>
 
   <section>
     <h2>Made for</h2>
-    <p>Builders, developers, land buyers and agents who would otherwise search a permit website one parcel at a time.</p>
+    <p>Builders, developers, land buyers and agents who would otherwise search a permit website one parcel at a time, then look up each owner by hand.</p>
   </section>
 
   <section id="try-it">
     <h2>Try it on real lots first</h2>
     <div class="split">
       <div>
-        <p>Before you load your own spreadsheet, press <b>Try it on real lots</b> on the extension's Home page. It reads a few real lots of the place you chose (public land, a vacant or commercial lot; no one's home) on that place's own permit portal, in your own browser, the same way it reads your lots, and gives you the two files it makes (every supported place has its own lots, and from version 2.0.0 you can pick any of them right on the card, without adding it to your places; any other place is tried with one to three parcels you pick there):</p>
+        <p>Before you load your own spreadsheet, press <b>Try it on real lots</b> on the extension's Home page. It reads a few real lots on the place's own permit portal, in your own browser, the same way it reads your lots. The lots are public land and vacant or commercial land, never someone's home.</p>
+        <p>The card's <b>Switch place to try</b> menu lists every supported place in Colorado, Florida, North Carolina and Washington, so you can try any of them in one click without adding it to your places. Any other place is tried with one to three parcels you pick. You get the two files it makes:</p>
         <ul>
           <li><b>The call list</b>: the lots with no permit and no inspection on record, ready to work through, with the reason every other lot is not on it.</li>
           <li><b>The research workbook</b>: every permit, inspection and search behind each answer.</li>
         </ul>
-        <p>The sample lots are public land and one vacant commercial lot, so no one's home is involved. They are kept apart from your own lots and results.</p>
-        <p><a href="assets/examples/try-it-call-list-example.xlsx" download>Download a real example call list</a> (Excel, 60 KB). Version 1.4.5 made it from the six sample lots on 26 November 2026: one lot is on the call list, and the other sheets show the three lots with permits or inspections and the two set aside for a person to check.</p>
+        <p>The Try-it lots and their results are kept apart from your own.</p>
+        <p><a href="assets/examples/try-it-call-list-example.xlsx" download>Download a real example call list</a> (Excel, 60 KB). Version 1.4.5 made it from Eagle County's six sample lots on 26 November 2026, and its call list has the same columns in version 2.0.2. One lot is on the call list; the other sheets show the three lots with permits or inspections and the two set aside for a person to check.</p>
       </div>
-      <figure><img src="assets/6-try-it.png" alt="The Home page with the Try it on real lots button" loading="lazy" width="1280" height="800"><figcaption>Try it on real lots, on the Home page</figcaption></figure>
+      <figure><img src="assets/6-try-it.png" alt="The Home page's Try it on real lots card, with the Switch place to try menu" loading="lazy" width="1280" height="800"><figcaption>Try it on real lots, with the Switch place to try menu</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="owner-contacts">
+    <h2>Reach the owners</h2>
+    <div class="split">
+      <div>
+        <p>The <b>Owner contacts</b> page works on the <b>Call list lots only</b> once your permit research has run, so you never pay to look up a lot that already has a final or an active permit. Or switch to <b>All loaded lots</b> in one click. It shows the count of each, and every file, lookup and fill on the page uses the lots you chose.</p>
+        <ul>
+          <li><b>Phones and emails</b> from a service you choose. Download the owner file for BatchData or any other skip-trace service, upload it there, and add the file it gives back. Or look the lots up directly with your own <b>BatchData</b> or <b>Tracerfy</b> key (Tracerfy charges only for the lots it finds, with no deposit to start). Or open each lot on a lookup website you use and type in what you find.</li>
+          <li><b>Business owners</b>: for lots owned by an LLC, a corporation or a trust, the business's status, registered agent and addresses. In Colorado they come from the state's public business register (free, no key); for any state, from OpenCorporates with your key or the state's own search. The registered agent is not the owner, and each finding says how well its name matches.</li>
+          <li><b>Eagle County public data</b>: for Eagle County lots whose spreadsheet has no city, ZIP, owner name or mailing address, these are filled from the county's public map, the State of Colorado's public parcel map and the County Treasurer's public Tax Account Search. Nothing in your spreadsheet is replaced, and the files say where each filled value came from.</li>
+        </ul>
+        <p>Contacts go into the call list's Phone, Email and Contact source columns, with any Do Not Call, TCPA or litigator flag the source gives. Every paid lookup asks first, with the number of lots, can skip lots that already have a contact, and stops if the service refuses the key or the account runs out of credits. Your keys stay in your browser and are never put in a backup file. The tool never looks a person up by itself and never makes a number up.</p>
+      </div>
+      <figure><img src="assets/7-owner-contacts.png" alt="The Owner contacts page with the Call list lots only and All loaded lots choice (practice data)" loading="lazy" width="1280" height="800"><figcaption>Owner contacts: call list lots only, or all loaded lots</figcaption></figure>
     </div>
   </section>
 
@@ -110,9 +128,9 @@
       <figure><img src="assets/1-home.png" alt="The extension's Home page after a practice run" loading="lazy" width="1280" height="800"><figcaption>After a run</figcaption></figure>
       <figure><img src="assets/4-results.png" alt="Downloading the results workbook" loading="lazy" width="1280" height="800"><figcaption>The downloads</figcaption></figure>
       <figure><img src="assets/2-what-your-workbook-needs.png" alt="What a spreadsheet needs, with an example" loading="lazy" width="1280" height="800"><figcaption>What your spreadsheet needs</figcaption></figure>
-      <figure><img src="assets/5-places.png" alt="What the tool can do and which portals are supported" loading="lazy" width="1280" height="800"><figcaption>Places and support</figcaption></figure>
+      <figure><img src="assets/5-places.png" alt="What the tool can do and which permit software and places it reads" loading="lazy" width="1280" height="800"><figcaption>Places and support</figcaption></figure>
     </div>
-    <p class="note">These pictures use the extension's practice workspace: made-up lots, marked SIMULATED.</p>
+    <p class="note">These pictures are of version 2.0.2. The run results and owner contacts are from the extension's practice workspace: made-up lots and owner names, marked SIMULATED.</p>
   </section>
 
   <section>
@@ -121,7 +139,7 @@
       <thead><tr><th>Permit website software</th><th>Status</th></tr></thead>
       <tbody>
         <tr><td>Tyler EnerGov Self Service (Eagle County, CO built in; others can be added)</td><td class="ok">Supported</td></tr>
-        <tr><td>Accela Citizen Access (checked on Pasco County, FL, and on Sarasota County, FL, where you sign in yourself first)</td><td class="ok">Supported (Sarasota: permits only)</td></tr>
+        <tr><td>Accela Citizen Access (checked on Pasco County, FL, and on Sarasota County, FL, where you sign in yourself first)</td><td class="ok">Supported (Sarasota: permits only; permits closed before 18 August 2023 are on an older county website it does not read)</td></tr>
         <tr><td>County and city map sites (ArcGIS) that publish permits (checked on Mecklenburg County, NC)</td><td class="ok">Supported, permits only</td></tr>
         <tr><td>CityView Portal (checked on Thornton, CO)</td><td class="ok">Read this page, permits only: you search each lot on the portal's permit search, and the tool reads the list you have open. It never searches these sites (Thornton asks automated tools to stay away).</td></tr>
         <tr><td>CentralSquare eTRAKiT (checked on Shoreline, WA)</td><td class="ok">Supported</td></tr>
@@ -129,14 +147,16 @@
       </tbody>
     </table></div>
     <p>"Supported" means the reader was run live on that very portal; every place still runs a short pilot in your browser before a batch. A new county or town on the same software is "Experimental" until its own pilot passes. "Permits only" means that website shows the public no inspections. Want your county or town? <a href="https://github.com/Lisle2002/Parcel-Permit-Scout/issues/new?template=county_request.yml">Request it here</a>.</p>
+    <p class="note">Not readable yet: the Colorado towns of Avon and Basalt (Cloudpermit), Eagle (CommunityCore), Gypsum (ePlan), Minturn (AccessGov) and Red Cliff (no online portal). The tool has no reader for their permit software yet.</p>
   </section>
 
   <section>
     <h2>Read-only and private</h2>
     <div class="grid3">
-      <div class="card"><h3>Only reads</h3><p>It searches and reads. A guard refuses anything that would apply, submit, pay or change something on a permit website.</p></div>
+      <div class="card"><h3>Only reads</h3><p>On permit websites it searches and reads. A guard refuses anything that would apply, submit, pay or change something there.</p></div>
       <div class="card"><h3>Stays on your computer</h3><p>Your spreadsheet and every result stay in your browser. No account, no tracking, no developer server. The optional lookups send only what the privacy policy lists, when you press their button. <a href="privacy.html">Privacy policy</a>.</p></div>
       <div class="card"><h3>Your own sign-in</h3><p>It works in your own browser tab. If a permit website needs you to sign in, you sign in yourself; it never sees your password.</p></div>
+      <div class="card"><h3>Your own keys</h3><p>Lookups with BatchData, Tracerfy or OpenCorporates use your own account and key, only when you press their button and confirm. The keys stay in your browser, never in a backup file or a problem report.</p></div>
     </div>
   </section>
 
@@ -146,10 +166,11 @@
       <li><a href="https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi">Add Parcel Permit Scout to Chrome</a> and open it from its toolbar icon.</li>
       <li>Press <b>Try it on real lots</b> on its Home page to see a real run and the two files it makes. There is also a practice workspace with made-up data that never touches a real site.</li>
       <li>Load your spreadsheet, open the permit website of your county or town in a tab, and start with a short pilot run.</li>
+      <li>When the call list is ready, open <b>Owner contacts</b> to get the owners' phones and emails from a service you choose.</li>
     </ol>
   </section>
 
-  <section>
+  <section id="whats-new">
     <h2>What's new</h2>
     <p><b>Version 2.0.2</b> (2 December 2026), Quality of Life: the Owner contacts page works on <b>Call list lots only</b> once your permit research has run (so you never pay to look up a lot that already has a final or an active permit), or on <b>All loaded lots</b> in one click, with the count of each. The Eagle County public-data button now also fills a missing <b>owner name</b> from the Eagle County Treasurer's public Tax Account Search. You can connect a pay-as-you-go contact service (<b>Tracerfy</b>) with your own key, with no wallet deposit to start. And the privacy policy is reorganized: what stays on your computer, every site the extension can contact and what is sent there, each permission, and how to delete your data.</p>
     <p><b>Version 2.0.1</b> (1 December 2026): on the Owner contacts page of an Eagle County place, an optional <b>Fill missing City, ZIP &amp; owner details from Eagle County public parcel data</b> button. For lots whose spreadsheet has no property city, ZIP or mailing address, it looks up each parcel number in Eagle County's public data: the property's city and ZIP from the county's GIS address points, and the owner's mailing address from the county's assessor data on the State of Colorado's public parcel map. Only parcel numbers are sent, nothing in your spreadsheet is replaced, and owner names are not filled, because Eagle County withholds them from that public data.</p>
@@ -163,6 +184,7 @@
   <section>
     <h2>What it cannot tell you</h2>
     <p>It reports what the permit website's records show. It does not say a lot is vacant, buildable or for sale, and records filed under a different parcel number or address will not show.</p>
+    <p>Owner contacts are what the service you chose found: a number can be out of date or belong to someone else, so each contact says where it came from. A business's registered agent is not its owner. Before you call or text, check the Do Not Call and TCPA flags and the rules that apply to you.</p>
   </section>
 </main>
 
