@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://lisle2002.github.io/Parcel-Permit-Scout/assets/3-lots.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Parcel Permit Scout","applicationCategory":"BusinessApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only Chrome extension that checks the building permits and inspections of the lots in your spreadsheet on county and town permit portals.","softwareVersion":"2.0.1","url":"https://lisle2002.github.io/Parcel-Permit-Scout/","downloadUrl":"https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Parcel Permit Scout","applicationCategory":"BusinessApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only Chrome extension that checks the building permits and inspections of the lots in your spreadsheet on county and town permit portals.","softwareVersion":"2.0.2","url":"https://lisle2002.github.io/Parcel-Permit-Scout/","downloadUrl":"https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi"}
 </script>
 <style>
   :root { --bg: #f5f8f8; --card: #ffffff; --fg: #15262a; --muted: #55676b; --line: #dbe4e5; --brand: #0e4f56; --brand-fg: #eaf6f6; --gold: #f4b740; }
@@ -135,7 +135,7 @@
     <h2>Read-only and private</h2>
     <div class="grid3">
       <div class="card"><h3>Only reads</h3><p>It searches and reads. A guard refuses anything that would apply, submit, pay or change something on a permit website.</p></div>
-      <div class="card"><h3>Stays on your computer</h3><p>Your spreadsheet and every result stay in your browser. No account, no tracking, nothing uploaded. <a href="privacy.html">Privacy policy</a>.</p></div>
+      <div class="card"><h3>Stays on your computer</h3><p>Your spreadsheet and every result stay in your browser. No account, no tracking, no developer server. The optional lookups send only what the privacy policy lists, when you press their button. <a href="privacy.html">Privacy policy</a>.</p></div>
       <div class="card"><h3>Your own sign-in</h3><p>It works in your own browser tab. If a permit website needs you to sign in, you sign in yourself; it never sees your password.</p></div>
     </div>
   </section>
@@ -151,6 +151,7 @@
 
   <section>
     <h2>What's new</h2>
+    <p><b>Version 2.0.2</b> (2 December 2026), Quality of Life: the Owner contacts page works on <b>Call list lots only</b> once your permit research has run (so you never pay to look up a lot that already has a final or an active permit), or on <b>All loaded lots</b> in one click, with the count of each. The Eagle County public-data button now also fills a missing <b>owner name</b> from the Eagle County Treasurer's public Tax Account Search. You can connect a pay-as-you-go contact service (<b>Tracerfy</b>) with your own key, with no wallet deposit to start. And the privacy policy is reorganized: what stays on your computer, every site the extension can contact and what is sent there, each permission, and how to delete your data.</p>
     <p><b>Version 2.0.1</b> (1 December 2026): on the Owner contacts page of an Eagle County place, an optional <b>Fill missing City, ZIP &amp; owner details from Eagle County public parcel data</b> button. For lots whose spreadsheet has no property city, ZIP or mailing address, it looks up each parcel number in Eagle County's public data: the property's city and ZIP from the county's GIS address points, and the owner's mailing address from the county's assessor data on the State of Colorado's public parcel map. Only parcel numbers are sent, nothing in your spreadsheet is replaced, and owner names are not filled, because Eagle County withholds them from that public data.</p>
     <p><b>Version 2.0.0</b> (28 November 2026): the release. <b>Try it on real lots</b> has a <b>Switch place to try</b> menu, so any supported place in Colorado, Florida, North Carolina or Washington can be tried in one click from the Home page. On the Owner contacts page, the lots that only need a city and ZIP typed in are now listed apart from the lots that have no street address. A final round of fixes: a portal tab prepared for another place is loaded again more reliably; "C/O", "ATTN" and "%" lines are taken out of mailing streets; and results files saved with semicolons or tabs, or by Excel on Windows, are read, with a plain message for a file that has no rows. Nothing new is collected or sent, and updating keeps all your places, lots and results.</p>
     <p><b>Version 1.5.1</b> (28 November 2026): going back from the Try-it lots to your own lots no longer stops the run in the same portal tab; and on the Owner contacts page, a business's mailing address saved on Business owners fills the blank mailing columns of the files to upload, for lots owned by an LLC or other business.</p>

@@ -3,68 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy policy of Parcel Permit Scout, the read-only browser extension for Chrome and Microsoft Edge that checks building permits and inspections for the lots in your spreadsheet.">
+  <meta name="description" content="Privacy policy of Parcel Permit Scout, the read-only browser extension for Chrome and Microsoft Edge that checks building permits and inspections for the lots in your spreadsheet. It runs locally in your browser: no developer servers, no ads, no tracking.">
   <link rel="icon" href="assets/favicon.png">
   <title>Parcel Permit Scout: Privacy policy</title>
   <style>
-    :root { --fg: #1d2330; --muted: #5b6475; --bg: #ffffff; --line: #e3e6ec; }
-    @media (prefers-color-scheme: dark) { :root { --fg: #e8eaef; --muted: #a3abba; --bg: #14171d; --line: #2a2f39; } }
+    :root { --fg: #1d2330; --muted: #5b6475; --bg: #ffffff; --panel: #f6f8fa; --line: #e3e6ec; --accent: #0f5c63; --accent-bg: #dff0f1; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e8eaef; --muted: #a3abba; --bg: #14171d; --panel: #1b2027; --line: #2a2f39; --accent: #7fd0d6; --accent-bg: #173a3e; } }
+    * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-    h1 { font-size: 1.7rem; margin: 0 0 4px; }
-    h2 { font-size: 1.15rem; margin: 28px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .muted { color: var(--muted); }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 6px; }
+    h2 { font-size: 1.2rem; margin: 36px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+    h2 .n { display: inline-block; min-width: 1.6em; color: var(--accent); }
+    h3 { font-size: 1rem; margin: 20px 0 4px; }
+    p, li { max-width: 72ch; }
     li { margin: 4px 0; }
+    a { color: var(--accent); }
+    code { font: 0.92em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+    .muted { color: var(--muted); }
+    .glance { background: var(--accent-bg); border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+    .glance ul { margin: 6px 0 0; padding-left: 20px; }
+    .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 18px 0; }
+    .toc ol { margin: 4px 0 0; padding-left: 22px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    tbody tr:nth-child(odd) td { background: var(--panel); }
+    td:first-child { font-weight: 600; }
+    .group td { background: none !important; padding-top: 18px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); border-bottom: 2px solid var(--line); }
+    @media (max-width: 640px) {
+      table, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tr { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; overflow: hidden; }
+      td { border-bottom: 0; padding: 4px 12px; }
+      td::before { content: attr(data-label); display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+      td:first-child { padding-top: 10px; }
+      td:last-child { padding-bottom: 10px; }
+      .group { border: 0; margin: 18px 0 4px; }
+      .group td { padding: 0; }
+      .group td::before { content: none; }
+    }
   </style>
 </head>
 <body>
 <main>
-  <h1>Parcel Permit Scout: privacy policy</h1>
-  <p class="muted">Effective 17 November 2026; updated 21 November 2026 to cover Microsoft Edge, 26 November 2026 (version 1.4.8) for the Owner contacts page, 27 November 2026 (version 1.4.9) for its Business owners part, 27 November 2026 (version 1.5.0): CityView portals are read one page at a time, and 1 December 2026 (version 2.0.1) for Eagle County's public parcel data on the Owner contacts page. Applies to the Parcel Permit Scout extension for Chrome and Microsoft Edge, version 1.0.0 and later.</p>
+  <h1>Parcel Permit Scout: Privacy policy</h1>
+  <p class="muted">Effective 17 November 2026. Last updated 2 December 2026 (version 2.0.2). Applies to the Parcel Permit Scout extension for Chrome and Microsoft Edge, version 1.0.0 and later.</p>
 
-  <p><b>In short:</b> everything the extension works with stays in your own browser on your own computer. Nothing is sent to the developer. The only websites it contacts are the public permit portals you choose, from your own browser tab, to read their pages, and, only when you press the button for it, BatchData (with your own key) to look up contacts for your lots, Colorado's open business register or OpenCorporates (with your own key) to look up the businesses that own your lots, and, for Eagle County lots, Eagle County's and the State of Colorado's public map servers to fill in a missing property city, ZIP or mailing address.</p>
+  <div class="glance">
+    <b>At a glance</b>
+    <ul>
+      <li>The extension runs in your own browser, on your own computer. It has no server of its own: nothing is sent to the developer.</li>
+      <li>No account, no advertising, no analytics, no tracking. Your information is never sold or shared.</li>
+      <li>Something leaves your computer only when you start it: a check on a permit portal you chose, or a lookup button you press. Each site is named below, with what is sent to it.</li>
+      <li>Your API keys stay in this browser and are never put in a backup or any file the extension makes.</li>
+    </ul>
+  </div>
 
-  <h2>What the extension handles</h2>
+  <nav class="toc" aria-label="Contents">
+    <b>Contents</b>
+    <ol>
+      <li><a href="#overview">Overview and core principle</a></li>
+      <li><a href="#local">What stays local on your computer</a></li>
+      <li><a href="#leaves">When data leaves your computer (only when you start it)</a></li>
+      <li><a href="#permissions">Permissions explained</a></li>
+      <li><a href="#control">Your control and deleting your data</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="overview"><span class="n">1</span>Overview and core principle</h2>
+  <p>Parcel Permit Scout checks the public building permit and inspection records of the lots in your own spreadsheet, on the public permit portals you choose, and helps you prepare and keep owner contacts for those lots. It is a read-only tool: on a permit portal it only searches and reads, and a guard refuses anything that would submit, apply, pay, schedule or change something.</p>
   <ul>
-    <li><b>The spreadsheet you import</b>: parcel numbers, addresses, your notes and any other columns in it.</li>
-    <li><b>A file of owner names, if you import one.</b></li>
-    <li><b>Owner contacts (version 1.4.8), if you add them</b>: phone numbers, emails and Do Not Call, TCPA or litigator flags for the owners of your lots, from a results file you add, a BatchData lookup you run, or what you type in; and, if you save them, your BatchData API key and the address of your own lookup website.</li>
-    <li><b>Public parcel details (version 2.0.1), if you fill them in</b>: for Eagle County lots whose spreadsheet has no property city, ZIP, street or mailing address, what Eagle County's public data gives for the lot's parcel number (the property's city, ZIP and street, and the owner's mailing address), kept apart from your spreadsheet. Owner names are not in that data and are never taken from it.</li>
-    <li><b>Business findings (version 1.4.9), if you look them up or add them</b>: for lots owned by an LLC, a corporation, a trust or another owner that is not a person, what a public business register says about it (the business as registered, its status, its registered agent, its principal and mailing addresses, where that came from and how well its name agrees with the owner on the tax record); and, if you save one, your OpenCorporates API key.</li>
-    <li><b>What it reads on the permit portals you choose</b>: the permit and inspection records those sites show to the public, or to you if you are signed in there.</li>
-    <li><b>Its own settings, activity log and run reports</b>, and the places (portal addresses) you set up.</li>
+    <li><b>Local first.</b> Everything it works with is kept in your browser's storage for this extension, on your computer.</li>
+    <li><b>No developer servers.</b> The extension contains no code loaded from the internet and sends nothing to the developer or to any analytics, advertising or tracking service.</li>
+    <li><b>You start every connection.</b> It reaches a site only for something you started, and the browser asks your permission for each site the first time (the built-in Eagle County portal excepted).</li>
+    <li><b>Never sold.</b> Your information is never sold, rented, shared for advertising, or used to decide creditworthiness or lending.</li>
   </ul>
-  <p>It does not collect your name, email, browsing history, location, passwords, payment information or anything about websites other than the portals you choose.</p>
 
-  <h2>Where it is kept</h2>
-  <p>In your browser's storage for this extension, on your computer only. There is no account, no server, no analytics, no advertising and no tracking. The extension contains no code loaded from the internet.</p>
-
-  <h2>What leaves your computer</h2>
+  <h2 id="local"><span class="n">2</span>What stays local on your computer</h2>
+  <p>Kept in your browser, for this extension only, until you delete it:</p>
   <ul>
-    <li><b>Visits to the permit portals you set up.</b> When you start a check, the extension reads those sites in your own browser tab, the same way you would by searching and clicking yourself. It only searches and reads; a guard refuses anything that would submit, apply, pay, schedule or change something. On a website it does not search by itself (OpenGov towns such as Vail, and, from version 1.5.0, CityView portals such as the City of Thornton's), it reads only the page you have open there, when you press "Read this page". If you are signed in to a portal, it uses your existing session in that tab. It never reads, asks for or stores a password.</li>
-    <li><b>A BatchData lookup, only if you run one.</b> On the Owner contacts page, if you save your own BatchData API key and press "Look up … with BatchData", the street address, city, state and ZIP of each of those lots are sent to BatchData (api.batchdata.com) with your key, so BatchData can return the contacts it has. BatchData's own terms and privacy policy apply to what it receives, and it charges your account. Your key is kept in this browser only and is never put in a backup file or any file the extension makes. The browser asks your permission for BatchData's address before the first lookup; removing the key removes that permission.</li>
-    <li><b>Your own lookup website, only when you open it.</b> If you set up a lookup website on the Owner contacts page, "Open lookup" opens it in a normal tab with the lot's details you put in its address (for example the owner's name and the street address), as if you had typed them there. The extension never reads that tab.</li>
-    <li><b>A business lookup, only if you run one.</b> On the Owner contacts page, "Look up … Colorado businesses" sends the business name of each of those lots (an LLC's or a corporation's name, never a person's name, address or parcel number) to the Colorado Secretary of State's open data site (data.colorado.gov), which answers with what its public register holds. "Look up … with OpenCorporates" sends the business names and the state, with your own OpenCorporates key, to OpenCorporates (api.opencorporates.com). Trusts are sent only if you tick "Also look up trusts". Those sites' own terms and privacy policies apply to what they receive. The browser asks your permission for each site's address before its first lookup; your OpenCorporates key is kept in this browser only and is never put in a backup file or any file the extension makes.</li>
-    <li><b>Eagle County's public parcel data, only if you fill it in.</b> On the Owner contacts page of an Eagle County place, "Fill missing City, ZIP &amp; owner details from Eagle County public parcel data" sends the parcel numbers of the lots whose spreadsheet lacks a city, ZIP, street or mailing address (only the parcel numbers: never a name or an address) to Eagle County's GIS map server (map.eaglecounty.us) and to the State of Colorado's public parcel map (gis.colorado.gov), which answer with what their public records hold. The browser asks your permission for those two addresses before the first lookup. <b>Remove the filled details</b> on that page deletes what was filled in.</li>
-    <li><b>A state's official business search, only when you open it.</b> "Open … search" opens that state's own search page in a normal tab and copies the business name for you to paste. You search there yourself, and the extension never reads that tab.</li>
-    <li><b>Nothing else.</b> No information is sent to the developer or to any other third party.</li>
+    <li><b>Your workbook</b>: the parcel numbers, addresses, owner names, notes and other columns of the spreadsheet you import, and a file of owner names if you add one.</li>
+    <li><b>Parcel readings</b>: the permit and inspection records read on the portals you chose, every earlier reading kept as history, the activity log and the run reports.</li>
+    <li><b>Owner contacts</b>: the phone numbers, emails and Do Not Call, TCPA or litigator flags you add, from a results file, a lookup you run or what you type in.</li>
+    <li><b>Business findings</b>: for lots owned by an LLC, a corporation or a trust, what a public business register says about it.</li>
+    <li><b>Public parcel details</b> (Eagle County): a property city, ZIP, street, mailing address or owner name filled in from Eagle County's public records, kept apart from your workbook.</li>
+    <li><b>Your places and settings</b>: the portal addresses you set up and the extension's settings.</li>
+    <li><b>Your API keys</b> (BatchData, a pay-as-you-go contact service, OpenCorporates), only if you save them. They are kept in this browser only and are never put in a backup file, a problem report or any file the extension makes.</li>
   </ul>
-  <p>Access to each portal is asked for one at a time, with the browser's own permission prompt. You can remove it at any time.</p>
+  <p><b>Files on your computer.</b> Workbooks, CSV files, reports and backups are saved to your Downloads folder when you press a button for them. By default a backup of your readings is also saved there after every run (you can turn that off). Backups contain your workbook, readings, contacts and findings, but never your API keys. The optional evidence recording (Settings) is time-limited, stays on your computer and leaves out anything typed into the page.</p>
+  <p>The extension does not collect your name, email address, browsing history, location, passwords or payment information, or anything about websites other than the ones named below.</p>
 
-  <h2>Files on your computer</h2>
-  <p>Workbooks, CSV files, reports and backups are saved to your Downloads folder when you press a button for them. By default a backup of your readings is also saved there after every run; you can turn that off in Settings. The optional evidence recording (Settings) is time-limited, stays on your computer, and leaves out anything typed into the page.</p>
+  <h2 id="leaves"><span class="n">3</span>When data leaves your computer (only when you start it)</h2>
+  <p>These are the only sites the extension contacts. Each is contacted only for something you started, and the site's own terms and privacy policy apply to what it receives.</p>
+  <table>
+    <thead><tr><th>Site</th><th>What is sent</th><th>Why, and when</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="3">Permit portals you choose</td></tr>
+      <tr><td data-label="Site">Eagle County's permit portal (<code>css.eaglecounty.us</code>) and any portal you add on the Places page</td><td data-label="What is sent">Each lot's parcel number or street address, as a search on the portal, from your own browser tab. If you are signed in there, your existing session in that tab.</td><td data-label="Why, and when">To read the public permit and inspection records of your lots, when you start a check. On sites it does not search by itself (OpenGov towns such as Vail, CityView portals such as Thornton), it reads only the page you have open, when you press "Read this page". It never reads, asks for or stores a password.</td></tr>
+      <tr class="group"><td colspan="3">Owner contacts (optional)</td></tr>
+      <tr><td data-label="Site">BatchData (<code>api.batchdata.com</code>)</td><td data-label="What is sent">Each lot's street address, city, state and ZIP, with your own API key.</td><td data-label="Why, and when">To look up the owner's phones and emails, when you press "Look up … with BatchData". BatchData charges your account.</td></tr>
+      <tr><td data-label="Site">A pay-as-you-go contact service you connect: Tracerfy (<code>tracerfy.com</code>)</td><td data-label="What is sent">Each lot's street address, city, state and ZIP, one lot at a time, with your own API key.</td><td data-label="Why, and when">To look up the owner's phones and emails, when you press "Look up … with Tracerfy" and confirm. Tracerfy charges your account.</td></tr>
+      <tr><td data-label="Site">Your own lookup website</td><td data-label="What is sent">The lot's details you put in its address (for example the owner's name and street address), as if you had typed them there.</td><td data-label="Why, and when">When you press "Open lookup": it opens in a normal tab, and the extension never reads that tab.</td></tr>
+      <tr class="group"><td colspan="3">Business owners (optional)</td></tr>
+      <tr><td data-label="Site">Colorado Secretary of State's open data (<code>data.colorado.gov</code>)</td><td data-label="What is sent">The business name of each lot owned by an LLC or a corporation (trusts only if you tick "Also look up trusts"). Never a person's name, an address or a parcel number.</td><td data-label="Why, and when">To find the business's status, registered agent and addresses, when you press "Look up … Colorado businesses".</td></tr>
+      <tr><td data-label="Site">OpenCorporates (<code>api.opencorporates.com</code>)</td><td data-label="What is sent">The business names and the state, with your own OpenCorporates key.</td><td data-label="Why, and when">The same, for other states, when you press "Look up … with OpenCorporates".</td></tr>
+      <tr><td data-label="Site">A state's official business search</td><td data-label="What is sent">Nothing by the extension: it opens the state's own search page in a normal tab and copies the business name for you to paste.</td><td data-label="Why, and when">When you press "Open … search". You search there yourself; the extension never reads that tab.</td></tr>
+      <tr class="group"><td colspan="3">Eagle County public parcel fill (optional, Eagle County places only)</td></tr>
+      <tr><td data-label="Site">Eagle County GIS (<code>map.eaglecounty.us</code>)</td><td data-label="What is sent">Parcel numbers.</td><td data-label="Why, and when">To fill a missing property city, ZIP or street from the county's address points, when you press "Fill missing City, ZIP &amp; owner details from Eagle County public parcel data".</td></tr>
+      <tr><td data-label="Site">State of Colorado public parcel map (<code>gis.colorado.gov</code>)</td><td data-label="What is sent">Parcel numbers.</td><td data-label="Why, and when">With the same button: to fill a missing mailing address (Eagle County's assessor data) and find a lot's assessor account number.</td></tr>
+      <tr><td data-label="Site">Eagle County Treasurer's Tax Account Search (<code>propertytax.eaglecounty.us</code>)</td><td data-label="What is sent">One assessor account number (or parcel number) per page, one lot at a time, a second apart.</td><td data-label="Why, and when">With the same button: to fill a missing owner name, only for lots whose spreadsheet has none.</td></tr>
+    </tbody>
+  </table>
+  <p><b>Nothing else.</b> No information is sent to the developer or to any other third party. Nothing is looked up, filled in or sent by itself, on a schedule, or in the background.</p>
 
-  <h2>How your information is used</h2>
-  <p>Only to do what the extension is for: checking the building permits and inspections of the lots in your spreadsheet, showing you the results, and keeping the owner contacts, business findings and public parcel details you add. It is never sold, shared, used for advertising, or used to decide creditworthiness or lending. The use of information received complies with the Chrome Web Store User Data Policy, including the Limited Use requirements, and with the Microsoft Edge Add-ons developer policies.</p>
+  <h2 id="permissions"><span class="n">4</span>Permissions explained</h2>
+  <table>
+    <thead><tr><th>Permission</th><th>What it is used for</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Permission"><code>unlimitedStorage</code></td><td data-label="What it is used for">Your workbook, every reading of every parcel (with its history), the run reports and your contacts are kept locally in the browser; a few hundred parcels with their permits and inspections can exceed the default storage quota.</td></tr>
+      <tr><td data-label="Permission"><code>scripting</code></td><td data-label="What it is used for">When you start a check, the extension loads its page reader into your own tab of the permit portal you chose, to search for each parcel and read the records shown. Nothing is loaded on any page until you start a check.</td></tr>
+      <tr><td data-label="Permission"><code>alarms</code></td><td data-label="What it is used for">Ends an evidence recording (off unless you start one) at the time limit you chose, even if the extension's background worker was asleep.</td></tr>
+      <tr><td data-label="Permission"><code>power</code></td><td data-label="What it is used for">Keeps the computer from going to sleep while a check you started is running (a long list can take more than an hour); released as soon as the check ends, pauses or stops.</td></tr>
+      <tr><td data-label="Permission">Host permission <code>https://css.eaglecounty.us/*</code></td><td data-label="What it is used for">The built-in portal: Eagle County, Colorado's public permit site, read (read-only) for your parcels when you start a check.</td></tr>
+      <tr><td data-label="Permission">Optional host permission <code>https://*/*</code></td><td data-label="What it is used for">Never granted all at once. The extension asks the browser for one site at a time, with the browser's own prompt, only when you add a permit portal on the Places page or press a button that needs a site listed in section 3. You can remove any site's access at any time.</td></tr>
+    </tbody>
+  </table>
 
-  <h2>Deleting it</h2>
-  <p>In the extension: <b>Clear all results</b> and <b>Remove workbook and results</b> delete what is saved (a backup is offered first); <b>Remove all contacts</b>, <b>Remove all business findings</b>, <b>Remove the filled details</b> and <b>Remove key</b> on the Owner contacts page delete the contacts, the business findings, the details filled from public parcel data and the BatchData or OpenCorporates key. Removing the extension from your browser deletes everything it saved. Files you downloaded stay in your Downloads folder until you delete them.</p>
+  <h2 id="control"><span class="n">5</span>Your control and deleting your data</h2>
+  <h3>Delete what is saved</h3>
+  <ul>
+    <li><b>Settings page:</b> <b>Clear all results</b> deletes every reading; <b>Remove workbook and results</b> deletes the workbook too. A backup is offered first.</li>
+    <li><b>Owner contacts page:</b> <b>Remove all contacts</b>, <b>Remove all business findings</b> and <b>Remove the filled details</b> delete the contacts, the business findings and the details filled from Eagle County's public records. <b>Remove key</b> deletes a saved API key and removes that service's site access.</li>
+    <li><b>Remove the extension</b> from your browser to delete everything it saved. Files you downloaded stay in your Downloads folder until you delete them.</li>
+  </ul>
+  <h3>Turn off automatic backups</h3>
+  <p>On the Settings page, untick "Save a backup to Downloads after every run".</p>
+  <h3>Remove a site's access</h3>
+  <p>Open <code>chrome://extensions</code> (Chrome) or <code>edge://extensions</code> (Microsoft Edge), choose <b>Details</b> under Parcel Permit Scout, and change <b>Site access</b> or remove a site from the list. The extension asks again the next time you start something that needs it.</p>
+
+  <h2>Limited Use</h2>
+  <p>The use of information received is limited to what the extension is for: checking the building permits and inspections of the lots in your spreadsheet, showing you the results, and keeping the owner contacts, business findings and public parcel details you add. It complies with the Chrome Web Store User Data Policy, including the Limited Use requirements, and with the Microsoft Edge Add-ons developer policies.</p>
 
   <h2>Children</h2>
   <p>The extension is a work tool and is not directed at children.</p>
 
-  <h2>Changes</h2>
-  <p>If this policy changes, the new version is published here with a new date, and the extension's notes for that version say what changed. A change that would send any information off your computer would be asked of you in the extension before it happened.</p>
+  <h2>Changes to this policy</h2>
+  <p>A new version of this policy is published here with a new date, and the extension's release notes say what changed. Earlier updates: 21 November 2026 (Microsoft Edge), 26 November 2026 (1.4.8, Owner contacts), 27 November 2026 (1.4.9, Business owners; 1.5.0, CityView portals read one page at a time), 1 December 2026 (2.0.1, Eagle County public parcel data), 2 December 2026 (2.0.2: owner names from the Eagle County Treasurer's search, a pay-as-you-go contact service, and this reorganized policy).</p>
 
   <h2>Contact</h2>
   <p>Questions or problems: <a href="https://github.com/Lisle2002/Parcel-Permit-Scout/issues">open an issue on GitHub</a>, or use the contact email shown on the extension's Chrome Web Store or Microsoft Edge Add-ons page.</p>
