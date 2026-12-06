@@ -2,7 +2,7 @@
 
 A free, read-only Chrome extension for builders, developers, land buyers and agents. It checks the building permits and inspections of every lot in your spreadsheet on the permit website of its county or town, tells you which lots have nothing on record (the call list), and helps you reach their owners.
 
-**Current version: 2.0.2** (2 December 2026). See [What's new](https://lisle2002.github.io/Parcel-Permit-Scout/#whats-new).
+**Current version: 2.0.4** (5 December 2026). See [What's new](https://lisle2002.github.io/Parcel-Permit-Scout/#whats-new).
 
 - **Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi)
 - **Website:** https://lisle2002.github.io/Parcel-Permit-Scout/
@@ -15,7 +15,7 @@ A free, read-only Chrome extension for builders, developers, land buyers and age
 - **Every lot checked:** each lot is searched on its county's or town's public permit website by parcel number and street address, and every permit and the public inspection list are read. Pause, resume or stop at any time.
 - **A plain answer out:** no permit or inspection found (the call list), something found, or needs a person to look. Download the call list and a detailed research workbook.
 - **Try it on real lots:** before you use your own lots, try any supported place on a few real lots of public, vacant or commercial land (never someone's home), straight from the Home page.
-- **Owner contacts:** for the call list lots (or all loaded lots), the owners' phones and emails from BatchData, Tracerfy or any skip-trace service you choose, with your own account; business owners (LLCs, corporations, trusts) from the state's business register; and in Eagle County, missing city, ZIP, owner name and mailing address from the county's public data. Every paid lookup asks first, and the tool never looks a person up by itself.
+- **Owner contacts:** for the call list lots (or all loaded lots), the owners' phones and emails from BatchData, Tracerfy or any skip-trace service you choose, with your own account, downloaded as one spreadsheet with Do Not Call (DNC) and Do Not Call or Text (DNCOT) numbers marked; business owners (LLCs, corporations, trusts) from the state's business register; and in Eagle County, missing city, ZIP, owner name and mailing address from the county's public data. Every paid lookup asks first, and the tool never looks a person up by itself.
 
 ## Permit websites it reads
 

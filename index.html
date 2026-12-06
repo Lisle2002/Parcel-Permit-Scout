@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://lisle2002.github.io/Parcel-Permit-Scout/assets/3-lots.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Parcel Permit Scout","applicationCategory":"BusinessApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only Chrome extension that checks the building permits and inspections of the lots in your spreadsheet on county and town permit portals, makes a call list of the lots with nothing on record, and helps you find their owners' contacts from a service you choose.","softwareVersion":"2.0.2","url":"https://lisle2002.github.io/Parcel-Permit-Scout/","downloadUrl":"https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Parcel Permit Scout","applicationCategory":"BusinessApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only Chrome extension that checks the building permits and inspections of the lots in your spreadsheet on county and town permit portals, makes a call list of the lots with nothing on record, and helps you find their owners' contacts from a service you choose.","softwareVersion":"2.0.4","url":"https://lisle2002.github.io/Parcel-Permit-Scout/","downloadUrl":"https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi"}
 </script>
 <style>
   :root { --bg: #f5f8f8; --card: #ffffff; --fg: #15262a; --muted: #55676b; --line: #dbe4e5; --brand: #0e4f56; --brand-fg: #eaf6f6; --gold: #f4b740; }
@@ -111,13 +111,14 @@
       <div>
         <p>The <b>Owner contacts</b> page works on the <b>Call list lots only</b> once your permit research has run, so you never pay to look up a lot that already has a final or an active permit. Or switch to <b>All loaded lots</b> in one click. It shows the count of each, and every file, lookup and fill on the page uses the lots you chose.</p>
         <ul>
-          <li><b>Phones and emails</b> from a service you choose. Download the owner file for BatchData or any other skip-trace service, upload it there, and add the file it gives back. Or look the lots up directly with your own <b>BatchData</b> or <b>Tracerfy</b> key (Tracerfy charges only for the lots it finds, with no deposit to start). Or open each lot on a lookup website you use and type in what you find.</li>
+          <li><b>Phones and emails</b> from a service you choose. Download the owner file for BatchData or any other skip-trace service, upload it there, and add the file it gives back. Or look the lots up directly with your own <b>BatchData</b> or <b>Tracerfy</b> key (Tracerfy charges only for the lots it finds, with no deposit to start). Tracerfy's own results file can be added back too, with nothing charged again. Or open each lot on a lookup website you use and type in what you find.</li>
           <li><b>Business owners</b>: for lots owned by an LLC, a corporation or a trust, the business's status, registered agent and addresses. In Colorado they come from the state's public business register (free, no key); for any state, from OpenCorporates with your key or the state's own search. The registered agent is not the owner, and each finding says how well its name matches.</li>
+          <li><b>Your contacts as a spreadsheet</b>: <b>Download the contacts</b> gives one Excel file with every lot, its owner and address, and each phone and email in a column of its own, marked <b>DNC</b> (Do Not Call) or <b>DNCOT</b> (Do Not Call or Text) as the source flags them. The same contacts are on an Owner Contacts sheet of both downloads, whether or not a lot is on the call list.</li>
           <li><b>Eagle County public data</b>: for Eagle County lots whose spreadsheet has no city, ZIP, owner name or mailing address, these are filled from the county's public map, the State of Colorado's public parcel map and the County Treasurer's public Tax Account Search. Nothing in your spreadsheet is replaced, and the files say where each filled value came from.</li>
         </ul>
-        <p>Contacts go into the call list's Phone, Email and Contact source columns, with any Do Not Call, TCPA or litigator flag the source gives. Every paid lookup asks first, with the number of lots, can skip lots that already have a contact, and stops if the service refuses the key or the account runs out of credits. Your keys stay in your browser and are never put in a backup file. The tool never looks a person up by itself and never makes a number up.</p>
+        <p>Contacts also go into the call list's Phone, Email and Contact source columns. A number the source says is on a Do Not Call list is marked DNC; one it flags as a TCPA risk, or whose owner it flags as a TCPA litigator, is marked DNCOT. Those numbers are listed last. Every paid lookup asks first, with the number of lots, can skip lots that already have a contact, and stops if the service refuses the key or the account runs out of credits. Your keys stay in your browser and are never put in a backup file. The tool never looks a person up by itself and never makes a number up.</p>
       </div>
-      <figure><img src="assets/7-owner-contacts.png" alt="The Owner contacts page with the Call list lots only and All loaded lots choice (practice data)" loading="lazy" width="1280" height="800"><figcaption>Owner contacts: call list lots only, or all loaded lots</figcaption></figure>
+      <figure><img src="assets/7-owner-contacts.png" alt="The Owner contacts page: the lot choice and the Download the contacts button (practice data)" loading="lazy" width="1280" height="800"><figcaption>Owner contacts: which lots, and Download the contacts</figcaption></figure>
     </div>
   </section>
 
@@ -125,12 +126,14 @@
     <h2>See it</h2>
     <div class="shots">
       <figure><img src="assets/3-lots.png" alt="The call list of lots with no permit or inspection on record (practice data)" loading="lazy" width="1280" height="800"><figcaption>The call list</figcaption></figure>
+      <figure><img src="assets/8-owner-contacts-dnc.png" alt="The lots on the Owner contacts page with their phones, emails and DNC or DNCOT flags (practice data)" loading="lazy" width="1280" height="800"><figcaption>Contacts, with DNC and DNCOT</figcaption></figure>
+      <figure><img src="assets/9-how-it-works.png" alt="The How it works page: what to do next and the whole job step by step" loading="lazy" width="1280" height="800"><figcaption>How it works, step by step</figcaption></figure>
       <figure><img src="assets/1-home.png" alt="The extension's Home page after a practice run" loading="lazy" width="1280" height="800"><figcaption>After a run</figcaption></figure>
       <figure><img src="assets/4-results.png" alt="Downloading the results workbook" loading="lazy" width="1280" height="800"><figcaption>The downloads</figcaption></figure>
       <figure><img src="assets/2-what-your-workbook-needs.png" alt="What a spreadsheet needs, with an example" loading="lazy" width="1280" height="800"><figcaption>What your spreadsheet needs</figcaption></figure>
       <figure><img src="assets/5-places.png" alt="What the tool can do and which permit software and places it reads" loading="lazy" width="1280" height="800"><figcaption>Places and support</figcaption></figure>
     </div>
-    <p class="note">These pictures are of version 2.0.2. The run results and owner contacts are from the extension's practice workspace: made-up lots and owner names, marked SIMULATED.</p>
+    <p class="note">These pictures are of version 2.0.4. The run results and owner contacts are from the extension's practice workspace: made-up lots, owner names, 555 phone numbers and example.com emails, marked SIMULATED.</p>
   </section>
 
   <section>
@@ -172,6 +175,8 @@
 
   <section id="whats-new">
     <h2>What's new</h2>
+    <p><b>Version 2.0.4</b> (5 December 2026): shorter phone flags, <b>DNC</b> (Do Not Call: on a Do Not Call list) and <b>DNCOT</b> (Do Not Call or Text: a TCPA risk or a known TCPA litigator), explained in every file that shows them. The contacts sheets open cleanly in Excel on Mac and Windows: one phone or email a cell, columns wide enough for their headers and contents, every row the same height, and the header row frozen with its filters.</p>
+    <p><b>Version 2.0.3</b> (5 December 2026), contacts in the downloads: a <b>Download the contacts</b> button on the Owner contacts page (one Excel file, every lot, each phone and email in its own column), and an Owner Contacts sheet in both downloads with every lot that has a contact, on the call list or not. Tracerfy's own results file can be added back with "Add a results file…", with nothing charged again. Tracerfy lookups keep the owners' callable numbers first.</p>
     <p><b>Version 2.0.2</b> (2 December 2026), Quality of Life: the Owner contacts page works on <b>Call list lots only</b> once your permit research has run (so you never pay to look up a lot that already has a final or an active permit), or on <b>All loaded lots</b> in one click, with the count of each. The Eagle County public-data button now also fills a missing <b>owner name</b> from the Eagle County Treasurer's public Tax Account Search. You can connect a pay-as-you-go contact service (<b>Tracerfy</b>) with your own key, with no wallet deposit to start. And the privacy policy is reorganized: what stays on your computer, every site the extension can contact and what is sent there, each permission, and how to delete your data.</p>
     <p><b>Version 2.0.1</b> (1 December 2026): on the Owner contacts page of an Eagle County place, an optional <b>Fill missing City, ZIP &amp; owner details from Eagle County public parcel data</b> button. For lots whose spreadsheet has no property city, ZIP or mailing address, it looks up each parcel number in Eagle County's public data: the property's city and ZIP from the county's GIS address points, and the owner's mailing address from the county's assessor data on the State of Colorado's public parcel map. Only parcel numbers are sent, nothing in your spreadsheet is replaced, and owner names are not filled, because Eagle County withholds them from that public data.</p>
     <p><b>Version 2.0.0</b> (28 November 2026): the release. <b>Try it on real lots</b> has a <b>Switch place to try</b> menu, so any supported place in Colorado, Florida, North Carolina or Washington can be tried in one click from the Home page. On the Owner contacts page, the lots that only need a city and ZIP typed in are now listed apart from the lots that have no street address. A final round of fixes: a portal tab prepared for another place is loaded again more reliably; "C/O", "ATTN" and "%" lines are taken out of mailing streets; and results files saved with semicolons or tabs, or by Excel on Windows, are read, with a plain message for a file that has no rows. Nothing new is collected or sent, and updating keeps all your places, lots and results.</p>
@@ -184,7 +189,7 @@
   <section>
     <h2>What it cannot tell you</h2>
     <p>It reports what the permit website's records show. It does not say a lot is vacant, buildable or for sale, and records filed under a different parcel number or address will not show.</p>
-    <p>Owner contacts are what the service you chose found: a number can be out of date or belong to someone else, so each contact says where it came from. A business's registered agent is not its owner. Before you call or text, check the Do Not Call and TCPA flags and the rules that apply to you.</p>
+    <p>Owner contacts are what the service you chose found: a number can be out of date or belong to someone else, so each contact says where it came from. A business's registered agent is not its owner. Before you call or text, check the DNC and DNCOT flags and the rules that apply to you.</p>
   </section>
 </main>
 
