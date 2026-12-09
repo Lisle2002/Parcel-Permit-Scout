@@ -52,6 +52,12 @@
   .split ul { padding-left: 1.2em; }
   .note { color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; }
   @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  .video { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0b4348; }
+  .video img, .video iframe { width: 100%; height: 100%; display: block; border: 0; }
+  .video .play { position: absolute; left: 88%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--gold); box-shadow: 0 6px 24px rgba(0,0,0,.35); transition: transform .15s; }
+  .video .play::after { content: ""; position: absolute; left: 38px; top: 29px; border-style: solid; border-width: 19px 0 19px 31px; border-color: transparent transparent transparent #1d1a10; }
+  .video:hover .play, .video:focus-visible .play { transform: scale(1.08); }
+  @media (max-width: 560px) { .video .play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } .video .play::after { left: 24px; top: 18px; border-width: 12px 0 12px 19px; } }
   footer { border-top: 1px solid var(--line); padding-block: 22px 36px; color: var(--muted); font-size: 0.92rem; }
   footer a { margin-right: 16px; }
   @media (max-width: 560px) { .hero { grid-template-columns: 1fr; padding-block: 32px; } .hero img { width: 84px; height: 84px; } }
@@ -66,6 +72,7 @@
       <p class="lead">A free Chrome extension that checks the building permits and inspections of every lot in your spreadsheet on the permit website of its county or town, tells you which lots have nothing on record, and helps you reach their owners.</p>
       <div class="cta">
         <a class="btn main" href="https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi">Add to Chrome, free</a>
+        <a class="btn ghost" href="#demo">Watch the 70-second demo</a>
         <a class="btn ghost" href="https://github.com/Lisle2002/Parcel-Permit-Scout/issues/new/choose">Report a problem or request your county or town</a>
       </div>
     </div>
@@ -73,6 +80,15 @@
 </header>
 
 <main class="wrap">
+  <section id="demo">
+    <h2>See it in 70 seconds</h2>
+    <a class="video" href="https://www.youtube.com/watch?v=x2QuopTnttM" data-id="x2QuopTnttM" aria-label="Play the 70-second demo video">
+      <img src="assets/demo-video.jpg" alt="Parcel Permit Scout demo video: find the lots with no building permit on record, and reach their owners" width="1280" height="720">
+      <span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="note">The demo uses the extension's practice workspace: made-up lots, owners, 555 phone numbers and example.com emails. The video loads from YouTube only when you press play. <a href="https://www.youtube.com/watch?v=x2QuopTnttM">Watch it on YouTube</a>.</p>
+  </section>
+
   <section>
     <h2>What it does</h2>
     <div class="grid3">
@@ -199,5 +215,22 @@
     <p>Parcel Permit Scout is not affiliated with, endorsed by or connected to any county, city or software company.</p>
   </div>
 </footer>
+<script>
+  // The demo video loads from YouTube (its privacy-enhanced player) only when the picture is pressed; without scripts the link opens YouTube.
+  document.querySelectorAll('a.video[data-id]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var box = document.createElement('div');
+      box.className = 'video';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-id') + '?autoplay=1&rel=0';
+      f.title = 'Parcel Permit Scout: 70-second demo';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      a.replaceWith(box);
+    });
+  });
+</script>
 </body>
 </html>

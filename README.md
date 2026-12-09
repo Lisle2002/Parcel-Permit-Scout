@@ -5,6 +5,7 @@ A free, read-only Chrome extension for builders, developers, land buyers and age
 **Current version: 2.0.4** (5 December 2026). See [What's new](https://lisle2002.github.io/Parcel-Permit-Scout/#whats-new).
 
 - **Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi)
+- **Demo video (70 seconds):** [Watch on YouTube](https://www.youtube.com/watch?v=x2QuopTnttM)
 - **Website:** https://lisle2002.github.io/Parcel-Permit-Scout/
 - **Report a problem or request your county or town:** [Issues](https://github.com/Lisle2002/Parcel-Permit-Scout/issues/new/choose)
 - **Privacy policy:** https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html
