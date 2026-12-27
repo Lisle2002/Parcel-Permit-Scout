@@ -2,7 +2,7 @@
 
 A free, read-only Chrome extension for builders, developers, land buyers and agents. It checks the building permits and inspections of every lot in your spreadsheet on the permit website of its county or town, tells you which lots have nothing on record (the call list), and helps you reach their owners.
 
-**Current version: 2.0.4** (5 December 2026). See [What's new](https://lisle2002.github.io/Parcel-Permit-Scout/#whats-new).
+**Current version: 2.0.5** (24 December 2026). See [What's new](https://lisle2002.github.io/Parcel-Permit-Scout/#whats-new).
 
 - **Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi)
 - **Demo video (70 seconds):** [Watch on YouTube](https://www.youtube.com/watch?v=x2QuopTnttM)
@@ -61,6 +61,7 @@ Releases are checked two ways: the unit and browser test suites, and live checks
 
 | Date | Release | Reference Parcels Checked | Pass/Fail | Notes |
 | --- | --- | --- | --- | --- |
+| 24 Dec 2026 | 2.0.5 | None (no live check) | — | Bug fixes from a second read of 2.0.4's code. Unit tests: 614 pass, 0 fail, 7 skipped. Browser tests: 78 pass, 0 fail, 1 skipped. |
 | 5 Dec 2026 | 2.0.4 | None (no live check) | — | Changed the contact downloads and Excel layout. Unit tests: 597 pass, 0 fail, 7 skipped. Browser tests: 76 pass, 0 fail, 1 skipped. |
 | 25 Nov 2026 | 1.4.4 | 2 (Eagle County, CO) | Pass | A real run in Chrome on 6 sample lots: all 6 completed, and the approved Building Final was found on both reference homes. |
 | Nov 2026 | 1.1.0 | 1 (Pasco County, FL) | Pass | New Accela reader, read live and signed out: 4 of 4 records and 29 of 29 inspections, including the Building Final. |
