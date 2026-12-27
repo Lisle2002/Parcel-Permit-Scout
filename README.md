@@ -36,8 +36,35 @@ Another county or town on the same software can be added in the extension; it is
 
 No account, no tracking, no developer server. Your spreadsheet and results stay in your browser. The optional lookups send only what the [privacy policy](https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html) lists, and only when you press their button.
 
----
+## What's in this repository
 
-This repository holds the website and the issue tracker. The extension itself is distributed through the Chrome Web Store.
+| In this public repository | Not in this repository |
+| --- | --- |
+| The website (`index.html`), the privacy policy (`privacy.html`), screenshots and example files (`assets/`) | The extension's source code. It is private and ships only through the Chrome Web Store. |
+| The issue tracker and its templates (`.github/ISSUE_TEMPLATE/`) | Reference-parcel test data |
+
+Because the source is private, the rules described under "How I build" on [the developer's site](https://lisle2002.github.io/#how-i-build) are documented here and in the privacy policy rather than open for code review. The two sections below say what is enforced, how it is checked, and what the checks found.
+
+## Read-Only Guarantee
+
+Parcel Permit Scout only reads permit websites. It never submits, applies, pays, schedules or changes a record.
+
+- **How it decides: an allowlist.** When a run starts, the extension puts a guard into the portal page. Any request that is not a plain read (GET, HEAD or OPTIONS) is refused unless it is on that portal's explicit list of search and next-page requests. A refused request is reported and stops the run.
+- **A second check on clicks:** before the reader clicks anything, the control's words are checked, and controls such as submit, pay, apply, schedule, save, delete or upload are refused.
+- **Some readers make no requests at all:** on OpenGov and CityView portals, the reader makes no requests, clicks or page changes; it reads the page you open.
+- **What it never does:** answer "Are you a robot?" checks, or sign in for you. On portals that need a sign-in, you sign in yourself.
+- **Source:** private. The guard is described here instead of linked.
+
+## Verification & Release Log
+
+Releases are checked two ways: the unit and browser test suites, and live checks against reference parcels whose permit history is already known, mainly when a release changes how a portal is read. A reference parcel passes when the reader finds its known permits and inspections (for the Eagle County homes, the approved Building Final) and a second, separate reading agrees. Reference parcels are listed by place, not by address.
+
+| Date | Release | Reference Parcels Checked | Pass/Fail | Notes |
+| --- | --- | --- | --- | --- |
+| 5 Dec 2026 | 2.0.4 | None (no live check) | — | Changed the contact downloads and Excel layout. Unit tests: 597 pass, 0 fail, 7 skipped. Browser tests: 76 pass, 0 fail, 1 skipped. |
+| 25 Nov 2026 | 1.4.4 | 2 (Eagle County, CO) | Pass | A real run in Chrome on 6 sample lots: all 6 completed, and the approved Building Final was found on both reference homes. |
+| Nov 2026 | 1.1.0 | 1 (Pasco County, FL) | Pass | New Accela reader, read live and signed out: 4 of 4 records and 29 of 29 inspections, including the Building Final. |
+
+---
 
 Not affiliated with, endorsed by or connected to any county, city or software company.
